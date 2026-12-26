@@ -14,8 +14,11 @@ A full-stack inventory management and stock requisition approval system built wi
 
 ## Live Demo & Demo Accounts
 
-- **Frontend:** _Coming soon (Vercel)_
-- **Backend Health Check:** _Coming soon (Render)_
+- **Frontend (Vercel):** [https://stockflow-phi-lemon.vercel.app](https://stockflow-phi-lemon.vercel.app)
+- **Backend Health Check (Render):** [https://stockflow-api-8mhk.onrender.com/health](https://stockflow-api-8mhk.onrender.com/health)
+- **Database:** Managed PostgreSQL on **Neon.tech**
+
+> **Note:** The backend runs on Render's free tier and may take 30–50 seconds to wake up on the first request after inactivity.
 
 | Role | Email | Password | Permissions |
 | :--- | :--- | :--- | :--- |
@@ -124,7 +127,7 @@ erDiagram
 1. Clone the repository and enter the folder:
 
    ```bash
-   git clone https://github.com/<your-username>/stockflow.git
+   git clone https://github.com/Tonnamsuppasri/stockflow.git
    cd stockflow
    ```
 
@@ -180,6 +183,8 @@ Open `http://localhost:5173`.
 ---
 
 ## Environment Variables (Cloud Deployment)
+
+Live production stack: **Vercel** (Frontend) + **Render Docker** (Backend) + **Neon.tech** (Managed PostgreSQL).
 
 | Service | Variable | Description |
 | :--- | :--- | :--- |
