@@ -114,11 +114,14 @@ erDiagram
 
 ## Screenshots
 
-> Add screenshots captured from the running app under `docs/screenshots/` and update the links below:
->
-> - `docs/screenshots/login.png` — Login page with quick demo account buttons
-> - `docs/screenshots/inventory.png` — Inventory dashboard with KPI cards & low-stock alerts
-> - `docs/screenshots/requisitions.png` — Requisition approval queue & CSV export
+### Login Page (Quick Demo Accounts)
+![StockFlow Login](docs/screenshots/login.jpg)
+
+### Inventory Overview & Low-Stock Alerts
+![StockFlow Inventory](docs/screenshots/inventory.png)
+
+### Requisition Approval Queue & CSV Export
+![StockFlow Requisitions](docs/screenshots/requisitions.png)
 
 ---
 
