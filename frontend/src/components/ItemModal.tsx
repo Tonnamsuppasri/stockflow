@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Loader2, X } from 'lucide-react';
 import type { CreateItemPayload, Item } from '../types/api';
 
 interface ItemModalProps {
@@ -41,32 +42,46 @@ export function ItemModal({ item, onClose, onSubmit }: ItemModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-          <h2 className="text-lg font-semibold text-slate-900">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16 }}
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 14 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 10 }}
+        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+      >
+        <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-6 py-4">
+          <h2 className="text-lg font-bold text-slate-900">
             {isEditing ? 'Edit Item' : 'Add New Item'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 p-6">
           {error && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
               {error}
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="item-sku" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="item-sku" className="mb-1 block text-sm font-medium text-slate-700">
                 SKU
               </label>
               <input
@@ -77,14 +92,14 @@ export function ItemModal({ item, onClose, onSubmit }: ItemModalProps) {
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
                 placeholder="IT-004"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
               />
             </div>
 
             <div>
               <label
                 htmlFor="item-category"
-                className="block text-sm font-medium text-slate-700 mb-1"
+                className="mb-1 block text-sm font-medium text-slate-700"
               >
                 Category
               </label>
@@ -96,13 +111,13 @@ export function ItemModal({ item, onClose, onSubmit }: ItemModalProps) {
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="IT Equipment"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="item-name" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="item-name" className="mb-1 block text-sm font-medium text-slate-700">
               Item Name
             </label>
             <input
@@ -113,7 +128,7 @@ export function ItemModal({ item, onClose, onSubmit }: ItemModalProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="27-inch Monitor"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
             />
           </div>
 
@@ -121,7 +136,7 @@ export function ItemModal({ item, onClose, onSubmit }: ItemModalProps) {
             <div>
               <label
                 htmlFor="item-quantity"
-                className="block text-sm font-medium text-slate-700 mb-1"
+                className="mb-1 block text-sm font-medium text-slate-700"
               >
                 Quantity
               </label>
@@ -132,14 +147,14 @@ export function ItemModal({ item, onClose, onSubmit }: ItemModalProps) {
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
               />
             </div>
 
             <div>
               <label
                 htmlFor="item-min-stock"
-                className="block text-sm font-medium text-slate-700 mb-1"
+                className="mb-1 block text-sm font-medium text-slate-700"
               >
                 Min Stock Alert
               </label>
@@ -150,7 +165,7 @@ export function ItemModal({ item, onClose, onSubmit }: ItemModalProps) {
                 required
                 value={minStock}
                 onChange={(e) => setMinStock(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
               />
             </div>
           </div>
@@ -159,20 +174,22 @@ export function ItemModal({ item, onClose, onSubmit }: ItemModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
             >
               Cancel
             </button>
-            <button
+            <motion.button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition"
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition hover:from-indigo-500 hover:to-violet-500 disabled:opacity-60"
             >
+              {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {submitting ? 'Saving...' : isEditing ? 'Save Changes' : 'Add Item'}
-            </button>
+            </motion.button>
           </div>
         </form>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
